@@ -20,3 +20,4 @@ dependencyResolutionManagement {
 rootProject.name = "KotlinTemplate"
 
 include(":phase1")
+include(":phase2")
