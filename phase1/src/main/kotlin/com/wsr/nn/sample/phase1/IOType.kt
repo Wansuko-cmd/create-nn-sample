@@ -25,3 +25,49 @@ sealed interface IOType {
         fun toD1() = D1(value = value)
     }
 }
+
+operator fun Float.minus(other: IOType.D1): IOType.D1 {
+    val result = FloatArray(other.i)
+    for (ni in 0 until other.i) result[ni] = this - other[ni]
+    return IOType.D1(value = result)
+}
+
+operator fun Float.times(other: IOType.D1): IOType.D1 {
+    val result = FloatArray(other.i)
+    for (ni in 0 until other.i) result[ni] = this * other[ni]
+    return IOType.D1(value = result)
+}
+
+operator fun Float.times(other: IOType.D2): IOType.D2 {
+    val result = FloatArray(other.i * other.j)
+    for (ni in result.indices) result[ni] = this * other.value[ni]
+    return IOType.D2(i = other.i, j = other.j, value = result)
+}
+
+operator fun IOType.D1.plus(other: IOType.D1): IOType.D1 {
+    require(i == other.i)
+    val result = FloatArray(i)
+    for (ni in result.indices) result[ni] = value[ni] + other.value[ni]
+    return IOType.D1(value = result)
+}
+
+operator fun IOType.D1.minus(other: IOType.D1): IOType.D1 {
+    require(i == other.i)
+    val result = FloatArray(i)
+    for (ni in result.indices) result[ni] = value[ni] - other.value[ni]
+    return IOType.D1(value = result)
+}
+
+operator fun IOType.D1.times(other: IOType.D1): IOType.D1 {
+    require(i == other.i)
+    val result = FloatArray(i)
+    for (ni in result.indices) result[ni] = value[ni] * other.value[ni]
+    return IOType.D1(value = result)
+}
+
+operator fun IOType.D2.minus(other: IOType.D2): IOType.D2 {
+    require(i == other.i && j == other.j)
+    val result = FloatArray(i * j)
+    for (ni in result.indices) result[ni] = value[ni] - other.value[ni]
+    return IOType.D2(i = i, j = j, value = result)
+}
