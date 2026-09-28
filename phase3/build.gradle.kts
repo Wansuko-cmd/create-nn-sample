@@ -1,6 +1,11 @@
 plugins {
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.ktlint)
+    application
+}
+
+application {
+    mainClass.set("com.wsr.nn.sample.phase3.MainKt")
 }
 
 dependencies {
