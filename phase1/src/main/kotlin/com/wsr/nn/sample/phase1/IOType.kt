@@ -1,5 +1,7 @@
 package com.wsr.nn.sample.phase1
 
+import kotlin.math.exp
+
 sealed interface IOType {
     class D1(val value: FloatArray) : IOType {
         val i = value.size
@@ -70,4 +72,16 @@ operator fun IOType.D2.minus(other: IOType.D2): IOType.D2 {
     val result = FloatArray(i * j)
     for (ni in result.indices) result[ni] = value[ni] - other.value[ni]
     return IOType.D2(i = i, j = j, value = result)
+}
+
+fun IOType.D1.exp(): IOType.D1 {
+    val result = FloatArray(i)
+    for (ni in result.indices) result[ni] = exp(value[ni])
+    return IOType.D1(value = result)
+}
+
+fun IOType.D1.sigmoid(): IOType.D1 {
+    val result = FloatArray(i)
+    for (ni in result.indices) result[ni] = 1f / (1 + exp(-value[ni]))
+    return IOType.D1(value = result)
 }
