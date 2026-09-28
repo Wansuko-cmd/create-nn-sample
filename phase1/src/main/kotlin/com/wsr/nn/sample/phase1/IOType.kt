@@ -12,6 +12,8 @@ sealed interface IOType {
         }
 
         fun toD2(i: Int, j: Int) = D2(i = i, j = j, value = value)
+
+        companion object
     }
 
     class D2(val i: Int, val j: Int, val value: FloatArray) : IOType {
@@ -25,6 +27,8 @@ sealed interface IOType {
         }
 
         fun toD1() = D1(value = value)
+
+        companion object
     }
 }
 

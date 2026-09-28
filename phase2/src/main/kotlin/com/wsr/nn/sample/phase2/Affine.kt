@@ -8,7 +8,7 @@ import com.wsr.nn.sample.phase1.times
 class Affine(
     override val inputI: Int,
     override val outputI: Int,
-    private var weight: IOType.D2,
+    private var weight: IOType.D2 = IOType.D2.random(i = inputI, j = outputI, from = -1f, until = 1f),
     private val lr: Float,
 ) : Compute {
     init {
