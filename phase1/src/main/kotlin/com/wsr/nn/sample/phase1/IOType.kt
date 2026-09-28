@@ -85,3 +85,20 @@ fun IOType.D1.sigmoid(): IOType.D1 {
     for (ni in result.indices) result[ni] = 1f / (1 + exp(-value[ni]))
     return IOType.D1(value = result)
 }
+
+fun IOType.D2.matMul(other: IOType.D2): IOType.D2 {
+    require(this.j == other.i)
+
+    val n = this.i
+    val m = other.j
+    val k = this.j
+    val result = IOType.D2(i = n, j = m, value = FloatArray(n * m))
+    for (ni in 0 until n) {
+        for (nj in 0 until m) {
+            var acc = 0f
+            for (nk in 0 until k) acc += this[ni, nk] * other[nk, nj]
+            result[ni, nj] = acc
+        }
+    }
+    return result
+}
