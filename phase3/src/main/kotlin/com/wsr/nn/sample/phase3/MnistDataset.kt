@@ -21,7 +21,7 @@ data class MnistDataset(val pixels: List<Float>, val label: Int) {
 
                     List(numOfImages) {
                         MnistDataset(
-                            pixels = List(numOfPixel) { imgIn.readUnsignedByte().toFloat() },
+                            pixels = List(numOfPixel) { imgIn.readUnsignedByte().toFloat() / 255f },
                             label = lblIn.readUnsignedByte(),
                         )
                     }
