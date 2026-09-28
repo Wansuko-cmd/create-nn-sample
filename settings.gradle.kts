@@ -21,3 +21,4 @@ rootProject.name = "KotlinTemplate"
 
 include(":phase1")
 include(":phase2")
+include(":phase3")

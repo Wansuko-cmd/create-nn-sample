@@ -1,4 +1,4 @@
-package com.wsr.nn.sample.phase1
+package com.wsr.nn.sample.phase3
 
 fun main() {
     println("Hello")
