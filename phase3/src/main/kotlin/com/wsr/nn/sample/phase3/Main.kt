@@ -21,11 +21,11 @@ fun main() {
 
     val network = Network(
         computes = listOf(
-            Affine(inputI = 28 * 28, outputI = HIDDEN, lr = LR),
-            Bias(inputI = HIDDEN, lr = LR),
-            Sigmoid(inputI = HIDDEN),
-            Affine(inputI = HIDDEN, outputI = 10, lr = LR),
-            Bias(inputI = 10, lr = LR),
+            Affine(inputSize = 28 * 28, outputSize = HIDDEN, lr = LR),
+            Bias(inputSize = HIDDEN, lr = LR),
+            Sigmoid(inputSize = HIDDEN),
+            Affine(inputSize = HIDDEN, outputSize = 10, lr = LR),
+            Bias(inputSize = 10, lr = LR),
         ),
         output = SigmoidWithLoss(),
     )

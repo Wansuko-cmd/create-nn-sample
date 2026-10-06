@@ -23,12 +23,12 @@ class Network(val computes: List<Compute>, val output: SigmoidWithLoss) {
     }
 }
 
-fun IOType.D1.Companion.random(i: Int, from: Float, until: Float): IOType.D1 {
-    val result = FloatArray(i) { Network.random.nextDouble(from = from.toDouble(), until = until.toDouble()).toFloat() }
+fun IOType.D1.Companion.random(size: Int, from: Float, until: Float): IOType.D1 {
+    val result = FloatArray(size) { Network.random.nextDouble(from = from.toDouble(), until = until.toDouble()).toFloat() }
     return IOType.D1(value = result)
 }
 
-fun IOType.D2.Companion.random(i: Int, j: Int, from: Float, until: Float): IOType.D2 {
-    val result = FloatArray(i * j) { Network.random.nextDouble(from = from.toDouble(), until = until.toDouble()).toFloat() }
-    return IOType.D2(i = i, j = j, value = result)
+fun IOType.D2.Companion.random(rows: Int, cols: Int, from: Float, until: Float): IOType.D2 {
+    val result = FloatArray(rows * cols) { Network.random.nextDouble(from = from.toDouble(), until = until.toDouble()).toFloat() }
+    return IOType.D2(rows = rows, cols = cols, value = result)
 }

@@ -6,8 +6,8 @@ import com.wsr.nn.sample.phase1.plus
 import com.wsr.nn.sample.phase1.sigmoid
 import com.wsr.nn.sample.phase1.times
 
-class Sigmoid(override val inputI: Int) : Compute {
-    override val outputI = inputI
+class Sigmoid(override val inputSize: Int) : Compute {
+    override val outputSize = inputSize
 
     override fun expect(input: IOType.D1): IOType.D1 = input.sigmoid()
 

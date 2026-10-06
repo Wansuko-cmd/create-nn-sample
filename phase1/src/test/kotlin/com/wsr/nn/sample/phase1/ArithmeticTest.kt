@@ -22,7 +22,7 @@ class ArithmeticTest {
 
     @Test
     fun `Floatとの掛け算=D2の各要素にスカラーを掛ける`() {
-        val d2 = IOType.D2(i = 2, j = 2, value = floatArrayOf(1f, 2f, 3f, 4f))
+        val d2 = IOType.D2(rows = 2, cols = 2, value = floatArrayOf(1f, 2f, 3f, 4f))
         val actual = 2f * d2
         assertEquals(listOf(2f, 4f, 6f, 8f), actual.value.toList())
     }
@@ -53,8 +53,8 @@ class ArithmeticTest {
 
     @Test
     fun `D2のminus=同じindex同士を引き合う`() {
-        val d2a = IOType.D2(i = 2, j = 2, value = floatArrayOf(10f, 20f, 30f, 40f))
-        val d2b = IOType.D2(i = 2, j = 2, value = floatArrayOf(1f, 2f, 3f, 4f))
+        val d2a = IOType.D2(rows = 2, cols = 2, value = floatArrayOf(10f, 20f, 30f, 40f))
+        val d2b = IOType.D2(rows = 2, cols = 2, value = floatArrayOf(1f, 2f, 3f, 4f))
         val actual = d2a - d2b
         assertEquals(listOf(9f, 18f, 27f, 36f), actual.value.toList())
     }

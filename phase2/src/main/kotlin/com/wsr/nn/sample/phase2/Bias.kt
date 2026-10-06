@@ -6,11 +6,11 @@ import com.wsr.nn.sample.phase1.plus
 import com.wsr.nn.sample.phase1.times
 
 class Bias(
-    override val inputI: Int,
-    private var weight: IOType.D1 = IOType.D1.random(i = inputI, from = -1f, until = 1f),
+    override val inputSize: Int,
+    private var weight: IOType.D1 = IOType.D1.random(size = inputSize, from = -1f, until = 1f),
     private val lr: Float,
 ) : Compute {
-    override val outputI = inputI
+    override val outputSize = inputSize
 
     override fun expect(input: IOType.D1): IOType.D1 = input + weight
 
