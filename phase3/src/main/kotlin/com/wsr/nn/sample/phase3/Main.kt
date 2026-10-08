@@ -1,6 +1,6 @@
 package com.wsr.nn.sample.phase3
 
-import com.wsr.nn.sample.phase1.IOType
+import com.wsr.nn.sample.phase1.Vector
 import com.wsr.nn.sample.phase2.Affine
 import com.wsr.nn.sample.phase2.Bias
 import com.wsr.nn.sample.phase2.Network
@@ -33,15 +33,15 @@ fun main() {
     repeat(3) {
         println("epoch: $it")
         train.forEach { (pixels, label) ->
-            val input = IOType.D1(pixels.toFloatArray())
-            val label = IOType.D1(FloatArray(10) { if (it == label) 1f else 0f })
+            val input = Vector(pixels.toFloatArray())
+            val label = Vector(FloatArray(10) { if (it == label) 1f else 0f })
             network.train(input = input, label = label)
         }
     }
 
     var count = 0
     test.forEach { (pixels, label) ->
-        val input = IOType.D1(pixels.toFloatArray())
+        val input = Vector(pixels.toFloatArray())
         val expect = network.expect(input = input)
         if (expect.value.max() == expect[label]) count++
     }

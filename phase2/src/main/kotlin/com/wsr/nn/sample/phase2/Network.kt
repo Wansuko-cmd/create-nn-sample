@@ -1,19 +1,20 @@
 package com.wsr.nn.sample.phase2
 
-import com.wsr.nn.sample.phase1.IOType
+import com.wsr.nn.sample.phase1.Vector
+import com.wsr.nn.sample.phase1.Matrix
 import kotlin.random.Random
 
 class Network(val computes: List<Compute>, val output: SigmoidWithLoss) {
-    fun expect(input: IOType.D1) = computes
+    fun expect(input: Vector) = computes
         .fold(input) { acc, compute -> compute.expect(acc) }
         .let { output.expect(it) }
 
-    fun train(input: IOType.D1, label: IOType.D1) {
-        val last = { acc: IOType.D1 -> output.train(acc, label) }
+    fun train(input: Vector, label: Vector) {
+        val last = { acc: Vector -> output.train(acc, label) }
         val trainLambda = computes
             .reversed()
             .fold(last) { calcDelta, compute ->
-                { acc: IOType.D1 -> compute.train(acc, calcDelta) }
+                { acc: Vector -> compute.train(acc, calcDelta) }
             }
         trainLambda(input)
     }
@@ -23,12 +24,12 @@ class Network(val computes: List<Compute>, val output: SigmoidWithLoss) {
     }
 }
 
-fun IOType.D1.Companion.random(size: Int, from: Float, until: Float): IOType.D1 {
+fun Vector.Companion.random(size: Int, from: Float, until: Float): Vector {
     val result = FloatArray(size) { Network.random.nextDouble(from = from.toDouble(), until = until.toDouble()).toFloat() }
-    return IOType.D1(value = result)
+    return Vector(value = result)
 }
 
-fun IOType.D2.Companion.random(rows: Int, cols: Int, from: Float, until: Float): IOType.D2 {
+fun Matrix.Companion.random(rows: Int, cols: Int, from: Float, until: Float): Matrix {
     val result = FloatArray(rows * cols) { Network.random.nextDouble(from = from.toDouble(), until = until.toDouble()).toFloat() }
-    return IOType.D2(rows = rows, cols = cols, value = result)
+    return Matrix(rows = rows, cols = cols, value = result)
 }

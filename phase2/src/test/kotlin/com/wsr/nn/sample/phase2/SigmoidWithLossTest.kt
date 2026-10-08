@@ -2,7 +2,7 @@
 
 package com.wsr.nn.sample.phase2
 
-import com.wsr.nn.sample.phase1.IOType
+import com.wsr.nn.sample.phase1.Vector
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -10,7 +10,7 @@ class SigmoidWithLossTest {
     @Test
     fun `expect=inputにシグモイド関数を適用する`() {
         val sigmoidWithLoss = SigmoidWithLoss()
-        val actual = sigmoidWithLoss.expect(IOType.D1(floatArrayOf(0f, 0f)))
+        val actual = sigmoidWithLoss.expect(Vector(floatArrayOf(0f, 0f)))
         assertEquals(listOf(0.5f, 0.5f), actual.value.toList())
     }
 
@@ -18,8 +18,8 @@ class SigmoidWithLossTest {
     fun `train=シグモイド適用後の出力とlabelの差をdeltaとして返す`() {
         val sigmoidWithLoss = SigmoidWithLoss()
         val actual = sigmoidWithLoss.train(
-            input = IOType.D1(floatArrayOf(0f, 0f)),
-            label = IOType.D1(floatArrayOf(0.2f, 0.8f)),
+            input = Vector(floatArrayOf(0f, 0f)),
+            label = Vector(floatArrayOf(0.2f, 0.8f)),
         )
         assertEquals(listOf(0.3f, -0.3f), actual.value.toList())
     }

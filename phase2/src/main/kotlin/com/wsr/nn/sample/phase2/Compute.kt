@@ -1,11 +1,11 @@
 package com.wsr.nn.sample.phase2
 
-import com.wsr.nn.sample.phase1.IOType
+import com.wsr.nn.sample.phase1.Vector
 
 interface Compute {
     val inputSize: Int
     val outputSize: Int
 
-    fun expect(input: IOType.D1): IOType.D1
-    fun train(input: IOType.D1, calcDelta: (IOType.D1) -> IOType.D1): IOType.D1
+    fun expect(input: Vector): Vector
+    fun train(input: Vector, calcDelta: (Vector) -> Vector): Vector
 }
