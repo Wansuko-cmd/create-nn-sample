@@ -2,8 +2,8 @@
 
 package com.wsr.nn.sample.phase2
 
-import com.wsr.nn.sample.phase1.Vector
 import com.wsr.nn.sample.phase1.Matrix
+import com.wsr.nn.sample.phase1.Vector
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

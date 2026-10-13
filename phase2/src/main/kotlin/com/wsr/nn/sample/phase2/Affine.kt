@@ -1,10 +1,12 @@
 package com.wsr.nn.sample.phase2
 
-import com.wsr.nn.sample.phase1.Vector
 import com.wsr.nn.sample.phase1.Matrix
+import com.wsr.nn.sample.phase1.Vector
 import com.wsr.nn.sample.phase1.matMul
 import com.wsr.nn.sample.phase1.minus
 import com.wsr.nn.sample.phase1.times
+import com.wsr.nn.sample.phase1.toMatrix
+import com.wsr.nn.sample.phase1.toVector
 
 class Affine(
     override val inputSize: Int,

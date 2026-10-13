@@ -10,10 +10,10 @@ class Matrix(val rows: Int, val cols: Int, val value: FloatArray) {
         value[i * cols + j] = v
     }
 
-    fun toVector() = Vector(value = value)
-
     companion object
 }
+
+fun Matrix.toVector() = Vector(value = value)
 
 operator fun Float.times(other: Matrix): Matrix {
     val result = FloatArray(other.rows * other.cols)

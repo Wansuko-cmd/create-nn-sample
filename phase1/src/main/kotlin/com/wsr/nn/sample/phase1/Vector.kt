@@ -10,10 +10,10 @@ class Vector(val value: FloatArray) {
         value[i] = v
     }
 
-    fun toMatrix(rows: Int, cols: Int) = Matrix(rows = rows, cols = cols, value = value)
-
     companion object
 }
+
+fun Vector.toMatrix(rows: Int, cols: Int) = Matrix(rows = rows, cols = cols, value = value)
 
 operator fun Float.minus(other: Vector): Vector {
     val result = FloatArray(other.size)

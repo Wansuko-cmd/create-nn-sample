@@ -1,7 +1,7 @@
 package com.wsr.nn.sample.phase2
 
-import com.wsr.nn.sample.phase1.Vector
 import com.wsr.nn.sample.phase1.Matrix
+import com.wsr.nn.sample.phase1.Vector
 import kotlin.random.Random
 
 class Network(val computes: List<Compute>, val output: SigmoidWithLoss) {
